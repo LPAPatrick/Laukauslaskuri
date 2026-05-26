@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <title>Kiekko-Espoo 2016 - Laukauslaskuri</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html {
+            min-height: 100%;
+            background-color: #0f172a;
+        }
+
+        body {
+            background-color: #0f172a;
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100dvh;
+            padding: calc(15px + env(safe-area-inset-top)) 15px calc(15px + env(safe-area-inset-bottom));
+            touch-action: manipulation;
+            overscroll-behavior: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        header .club-tag {
+            color: #ffcc00;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .counter-container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .player-info-card {
+            background-color: #1e293b;
+            border: 2px solid #004685;
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        .player-name-input {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 12px;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .player-name-input:focus {
+            border-color: #ffcc00;
+        }
+
+        .date-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #94a3b8;
+            border-top: 1px solid #334155;
+            padding-top: 8px;
+            margin-top: 5px;
+        }
+
+        .date-display span {
+            font-weight: 700;
+            color: #ffcc00;
+        }
+
+        .counter-card {
+            background-color: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .counter-card.forehand {
+            border-top: 6px solid #004685;
+        }
+
+        .counter-card.backhand {
+            border-top: 6px solid #ffcc00;
+        }
+
+        .label {
+            font-size: 15px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .target-tag {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            background: #0f172a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .number {
+            font-size: 56px;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 15px;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 12px;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.05s, opacity 0.1s;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-add {
+            background-color: #004685;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 70, 133, 0.3);
+        }
+
+        .counter-card.backhand .btn-add {
+            background-color: #ffcc00;
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
+        }
+
+        .btn-sub {
+            background-color: #334155;
+            color: #94a3b8;
+            font-size: 18px;
+        }
+
+        .info-box {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        .info-box strong {
+            color: #ffcc00;
+        }
+
+        .reset-box {
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: #64748b;
+            font-size: 13px;
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <span class="club-tag">Kiekko-Espoo 2016</span>
+        <h1>Laukauslaskuri</h1>
+    </header>
+
+    <div class="counter-container">
+
+        <div class="player-info-card">
+            <div class="input-group">
+                <label for="player-name">Pelaajan nimi</label>
+                <input
+                    type="text"
+                    id="player-name"
+                    class="player-name-input"
+                    placeholder="Kirjoita pelaajan nimi tähän..."
+                    oninput="saveName()"
+                >
+            </div>
+
+            <div class="date-display">
+                <div>Suorituspäivämäärä:</div>
+                <div><span id="current-date">--.--.----</span></div>
+            </div>
+        </div>
+
+        <div class="counter-card forehand">
+            <div class="label">Kämmenveto</div>
+            <div class="target-tag">Tavoite: 4000</div>
+            <div class="number" id="forehand-val">0</div>
+
+            <div class="btn-group">
+                <button class="btn-add" onclick="change('forehand', 10)">+10 VETOA</button>
+                <button class="btn-sub" onclick="change('forehand', -1)">-1</button>
+            </div>
+        </div>
+
+        <div class="counter-card backhand">
+            <div class="label">Rystyveto</div>
+            <div class="target-tag">Tavoite: 1000</div>
+            <div class="number" id="backhand-val">0</div>
+
+            <div class="btn-group">
+                <button class="btn-add" onclick="change('backhand', 10)">+10 VETOA</button>
+                <button class="btn-sub" onclick="change('backhand', -1)">-1</button>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>Kuvakaappaus Borikselle:</strong>
+            Kirjoita nimesi ylös, niin nimi ja tämä päivä näkyvät kuvakaappauksessa todisteena hienosta suorituksesta!
+        </div>
+
+        <div class="reset-box">
+            <button class="btn-reset" onclick="resetAll()">Nollaa molemmat laskurit</button>
+        </div>
+
+    </div>
+
+    <script>
+        const counters = {
+            forehand: parseInt(localStorage.getItem('ke16_forehand') || '0', 10),
+            backhand: parseInt(localStorage.getItem('ke16_backhand') || '0', 10)
+        };
+
+        const forehandValue = document.getElementById('forehand-val');
+        const backhandValue = document.getElementById('backhand-val');
+        const playerNameInput = document.getElementById('player-name');
+        const currentDate = document.getElementById('current-date');
+
+        forehandValue.innerText = counters.forehand;
+        backhandValue.innerText = counters.backhand;
+
+        const savedName = localStorage.getItem('ke16_player_name');
+        if (savedName) {
+            playerNameInput.value = savedName;
+        }
+
+        function updateDate() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+
+            currentDate.innerText = `${day}.${month}.${year}`;
+        }
+
+        updateDate();
+
+        function saveName() {
+            localStorage.setItem('ke16_player_name', playerNameInput.value);
+        }
+
+        function change(type, amount) {
+            counters[type] = Math.max(0, counters[type] + amount);
+
+            document.getElementById(`${type}-val`).innerText = counters[type];
+            localStorage.setItem(`ke16_${type}`, counters[type]);
+        }
+
+        function resetAll() {
+            const confirmed = confirm("Haluatko varmasti nollata molemmat laukauslaskurit nollille?");
+
+            if (!confirmed) return;
+
+            counters.forehand = 0;
+            counters.backhand = 0;
+
+            forehandValue.innerText = 0;
+            backhandValue.innerText = 0;
+
+            localStorage.removeItem('ke16_forehand');
+            localStorage.removeItem('ke16_backhand');
+        }
+    </script>
+
+</body>
+</html>
